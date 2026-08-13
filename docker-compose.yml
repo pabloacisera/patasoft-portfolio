@@ -13,7 +13,7 @@ services:
     container_name: patasoft-db
     environment:
       POSTGRES_USER: patasoft
-      POSTGRES_PASSWORD: patasoft_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
       POSTGRES_DB: patasoft_db
     ports:
       - "5432:5432"
@@ -47,7 +47,7 @@ services:
     environment:
       NODE_ENV: development
       PORT: 3000
-      DATABASE_URL: postgresql://patasoft:patasoft_dev@postgres:5432/patasoft_db
+      DATABASE_URL: postgresql://patasoft:${POSTGRES_PASSWORD:-change_me}@postgres:5432/patasoft_db
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
@@ -84,7 +84,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://patasoft:patasoft_dev@postgres:5432/patasoft_db
+      DATABASE_URL: postgresql://patasoft:${POSTGRES_PASSWORD:-change_me}@postgres:5432/patasoft_db
       REDIS_URL: redis://redis:6379
       GROQ_API_KEY: ${GROQ_API_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
